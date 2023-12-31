@@ -48,14 +48,16 @@ all native dependencies yourself. I've tried to guess which
 dependencies most users will need to install to build this, feel free
 to update the following matrix if it proves outdated.
 
-| Configuration         | Native dependencies | Description                                       |
-|-----------------------+---------------------+---------------------------------------------------|
-| Default               | All of the below    |                                                   |
-| --no-default-features | None of the below   |                                                   |
-| --features chrono     | None                | Add time support for `--shell bare`               |
-| --features flame      | None                | Adds some performance benchmarks. Don't use this. |
-| --features git2       | libgit2, libzip     | Add git support                                   |
-| --features users      | None                | Add username support for `--shell bare`           |
+| Configuration         | Native dependencies | Description                                              |
+|-----------------------+---------------------+----------------------------------------------------------|
+| Default               | All of the below    |                                                          |
+| --no-default-features | None of the below   |                                                          |
+| --features chrono     | None                | Add time support for `--shell bare`                      |
+| --features flame      | None                | Adds some performance benchmarks. Don't use this.        |
+| --features git2       | libgit2, libzip     | Add git support                                          |
+| --features users      | None                | Add username support for `--shell bare`                  |
+| --features kubernetes | None                | Adds support for showing the current Kubernetes context. |
+
 
 You'll also need Rust, obviously. After that you can install
 powerline-rs via cargo.

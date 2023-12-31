@@ -15,6 +15,7 @@ pub const ALL: &[&str] = &[
     "user",
     "virtualenv",
     "linebreak",
+    #[cfg(feature = "kubernetes")] "kubernetes",
 ];
 
 #[derive(PartialEq, Eq)]
@@ -33,6 +34,7 @@ pub enum Module {
     User,
     VirtualEnv,
     LineBreak,
+    #[cfg(feature = "kubernetes")] Kubernetes,
 }
 
 impl FromStr for Module {
@@ -53,6 +55,7 @@ impl FromStr for Module {
             "user"       => Ok(Module::User),
             "virtualenv" => Ok(Module::VirtualEnv),
             "linebreak"  => Ok(Module::LineBreak),
+            #[cfg(feature = "kubernetes")] "kubernetes"  => Ok(Module::Kubernetes),
             _          => Err(())
         }
     }

@@ -34,3 +34,4 @@ version = "0.9.1"
 
 [features]
 default = ["chrono", "git2", "users"]
+kubernetes = []

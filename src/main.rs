@@ -112,6 +112,7 @@ fn main() {
             Module::User => segments::segment_user(&mut p),
             Module::LineBreak => segments::segment_linebreak(&mut p),
             Module::VirtualEnv => segments::segment_virtualenv(&mut p),
+            #[cfg(feature = "kubernetes")] Module::Kubernetes => { segments::segment_kubernetes(&mut p) },
         }
     }
 

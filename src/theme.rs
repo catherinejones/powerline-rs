@@ -68,6 +68,11 @@ pub struct Theme {
 
     pub nixshell_bg: u8,
     pub nixshell_fg: u8,
+
+    pub kubernetes_bg: u8,
+    pub kubernetes_fg: u8,
+
+    pub kubernetes_char: char,
 }
 
 pub const DEFAULT: Theme = Theme {
@@ -138,6 +143,11 @@ pub const DEFAULT: Theme = Theme {
 
     nixshell_bg: 237,
     nixshell_fg: 130,
+
+    kubernetes_bg: 240,
+    kubernetes_fg: 250,
+
+    kubernetes_char: '⎈',
 };
 
 use std::error::Error as StdError;
@@ -246,6 +256,9 @@ fn theme_index_u8<'a>(theme: &'a mut Theme, name: &str) -> Option<&'a mut u8> {
         "nixshell_bg" => Some(&mut theme.nixshell_bg),
         "nixshell_fg" => Some(&mut theme.nixshell_fg),
 
+        "kubernetes_bg" => Some(&mut theme.kubernetes_bg),
+        "kubernetes_fg" => Some(&mut theme.kubernetes_fg),
+
         _ => None
     }
 }
@@ -261,6 +274,8 @@ fn theme_index_char<'a>(theme: &'a mut Theme, name: &str) -> Option<&'a mut char
         "git_notstaged_char" => Some(&mut theme.git_notstaged_char),
         "git_untracked_char" => Some(&mut theme.git_untracked_char),
         "git_conflicted_char" => Some(&mut theme.git_conflicted_char),
+
+        "kubernetes_char" => Some(&mut theme.kubernetes_char),
 
         _ => None
     }

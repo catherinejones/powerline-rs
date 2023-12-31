@@ -27,6 +27,8 @@ pub use self::segment_linebreak::*;
 #[cfg(feature = "git2")] pub mod segment_git;
 #[cfg(feature = "git2")] pub use self::segment_git::*;
 
+#[cfg(feature = "kubernetes")] pub mod segment_kubernetes;
+#[cfg(feature = "kubernetes")] pub use self::segment_kubernetes::*;
 
 use crate::Shell;
 use crate::format::*;
